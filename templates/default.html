@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Page News Card Template</title>
+
+    <!-- Link to Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset default browser styles */
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        /* The main card container, now acting as the full page */
+        .news-card {
+            width: 100vw;
+            height: 100vh;
+            background-color: white;
+
+            /* Add padding and use box-sizing to keep it within the viewport */
+            padding: 60px;
+            box-sizing: border-box;
+
+            /* Use flexbox to vertically space out the content */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Header section with logo and date */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        /* Simple letters-based logo */
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            background-color: #333;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .date {
+            font-size: 18px;
+            color: #666;
+            font-weight: 700;
+            /* Bolder date */
+        }
+
+        /* The main headline */
+        .headline {
+            font-size: 36px;
+            font-weight: 700;
+            color: #111;
+            line-height: 1.3;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* This class will be applied by JavaScript to emphasized text */
+        .emphasis {
+            color: #d946ef;
+            /* A vibrant fuchsia for emphasis */
+        }
+
+        /* The source information at the bottom */
+        .source {
+            font-size: 18px;
+            font-weight: 700;
+            color: #444;
+            margin: 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="news-card">
+
+        <header class="card-header">
+            <div class="logo">LGO</div>
+            <span class="date">{{DATE}}</span>
+        </header>
+
+        <!-- The headline will be populated with the placeholder -->
+        <h2 class="headline">{{HEADLINE}}</h2>
+
+        <footer class="card-footer">
+            <p class="source">{{SOURCE}}</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT to handle emphasis formatting -->
+    <script>
+        // This script runs after the HTML is loaded.
+        // It's assumed your headless browser/backend has already replaced {{HEADLINE}}.
+        document.addEventListener('DOMContentLoaded', () => {
+            const headlineEl = document.querySelector('.headline');
+
+            if (headlineEl) {
+                // Get the text content, which includes the replaced placeholder
+                const originalText = headlineEl.textContent;
+
+                // Find any text wrapped in **...** and replace it with a styled span
+                // The 'g' flag ensures all instances are replaced.
+                const newHtml = originalText.replace(
+                    /\*\*(.*?)\*\*/g,
+                    '<span class="emphasis">$1</span>'
+                );
+
+                // Update the headline's HTML with the new version containing the spans
+                headlineEl.innerHTML = newHtml;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

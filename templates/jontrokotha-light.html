@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic News Card with Glass Effect (Light Mode)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --font-poppins: 'Poppins', 'Noto Emoji', sans-serif;
+            --font-bengali: 'Noto Serif Bengali', sans-serif;
+        }
+
+        @layer components {
+            .emphasis-gradient {
+                @apply text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-pink-600 font-semibold;
+            }
+
+            .glass-card {
+                background: linear-gradient(135deg, 
+                    rgba(255, 255, 255, 0.2) 0%,
+                    rgba(255, 255, 255, 0.1) 100%);
+                backdrop-filter: blur(6px);
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                box-shadow: 
+                    0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            }
+        }
+        
+        #emoji-background {
+            font-family: 'Noto Emoji', sans-serif;
+        }
+    </style>
+
+    <!-- SCRIPT MOVED HERE for faster execution -->
+    <script>
+        class NewsCard {
+            // ... (class definition is unchanged)
+            constructor(cardId) {
+                this.card = document.getElementById(cardId);
+                // Check if elements exist, as the script runs early
+                if (!this.card) {
+                    console.error(`Element with ID "${cardId}" not found.`);
+                    return;
+                }
+                this.emojiContainer = document.getElementById('emoji-background');
+                this.dateEl = document.getElementById('date');
+                this.headlineEl = document.getElementById('headline');
+                this.sourceEl = document.getElementById('source');
+
+                this.config = {
+                    date: '{{DATE}}',
+                    headline: '{{HEADLINE}}',
+                    source: '{{SOURCE}}',
+                    emojis: '🤖🧠⚡️🔮🎯💡🚀⭐️'
+                };
+
+                this.updateCard();
+                this.generateEmojiBackground();
+            }
+
+            setConfig(newConfig) {
+                const emojisChanged = newConfig.emojis && newConfig.emojis !== this.config.emojis;
+                this.config = { ...this.config, ...newConfig };
+                this.updateCard();
+                if (emojisChanged) {
+                    this.generateEmojiBackground();
+                }
+            }
+
+            updateCard() {
+                if (!this.dateEl || !this.sourceEl || !this.headlineEl) return;
+                this.dateEl.textContent = this.config.date;
+                this.sourceEl.textContent = this.config.source;
+                const processedHeadline = this.processHeadlineEmphasis(this.config.headline);
+                this.headlineEl.innerHTML = `<span>${processedHeadline}</span>`;
+            }
+
+            processHeadlineEmphasis(headline) {
+                return headline.replace(/\*\*(.*?)\*\*/g, '<span class="emphasis-gradient">$1</span>');
+            }
+
+            generateEmojiBackground() {
+                if (!this.emojiContainer) return;
+                this.emojiContainer.innerHTML = '';
+                if (!this.config.emojis) return;
+
+                const emojiArray = Array.from(this.config.emojis);
+                const gridCols = 7;
+                const gridRows = 7;
+                const areaWidth = 120;
+                const areaHeight = 120;
+                const areaOffsetX = -10;
+                const areaOffsetY = -10;
+                const cellWidth = areaWidth / gridCols;
+                const cellHeight = areaHeight / gridRows;
+
+                for (let row = 0; row < gridRows; row++) {
+                    for (let col = 0; col < gridCols; col++) {
+                        const emoji = document.createElement('div');
+                        emoji.className = 'absolute text-slate-900/10 text-[min(6vw,6vh,4.5rem)] pointer-events-none select-none';
+                        emoji.textContent = emojiArray[Math.floor(Math.random() * emojiArray.length)] + '\uFE0E';
+                        const cellX = col * cellWidth + areaOffsetX;
+                        const cellY = row * cellHeight + areaOffsetY;
+                        const randomX = Math.random() * cellWidth;
+                        const randomY = Math.random() * cellHeight;
+                        emoji.style.left = `${cellX + randomX}%`;
+                        emoji.style.top = `${cellY + randomY}%`;
+                        emoji.style.transform = `rotate(${Math.random() * 360}deg) scale(${Math.random() * 0.5 + 0.75})`;
+                        this.emojiContainer.appendChild(emoji);
+                    }
+                }
+            }
+        }
+
+        // WRAP a listener around the script's initialization.
+        // This ensures the script runs the moment the DOM is ready, without waiting for images.
+        document.addEventListener('DOMContentLoaded', () => {
+            const newsCard = new NewsCard('newsCard');
+            // If you need to call setConfig later, you can expose newsCard globally
+            // window.newsCard = newsCard;
+        });
+
+    </script>
+</head>
+
+<body class="font-poppins bg-slate-100 min-h-screen flex items-center justify-center relative overflow-hidden">
+
+    <div id="emoji-background" class="absolute inset-0 -z-10 overflow-hidden"></div>
+
+    <div id="newsCard" class="glass-card relative w-[min(85vh,85vw)] h-[min(85vh,85vw)] rounded-3xl overflow-hidden">
+
+        <div class="relative z-10 h-full flex flex-col justify-between p-[min(6vw,6vh,50px)]">
+            <!-- Header -->
+            <div class="flex justify-between items-start">
+                <div id="logo"
+                    class="w-20 h-20 rounded-xl bg-gradient-to-br from-purple-400 via-pink-400 to-blue-400 relative overflow-hidden shadow-xl shadow-pink-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                        class="w-[75%] h-auto left-1/2 -translate-x-1/2 top-1/2 ml-0.5 -translate-y-1/2 text-white absolute z-10">
+                        <path fill="currentColor"
+                            d="M15.498.002a.5.5 0 0 0-.353.146l-3.827 3.829-.023.025H5.998c-1.653 0-3 1.347-3 3v3.5a.5.5 0 0 0-1 0v5a.5.5 0 0 0 1 0v5a.5.5 0 0 0 .5.5h16a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0 1 0v-5a.5.5 0 0 0-1 0v-3.5c0-1.653-1.347-3-3-3h-4.291l3-3h1.791a.5.5 0 1 0 0-1zm-9 9c.128 0 .258.049.356.146l1.14 1.145 1.147-1.145a.5.5 0 0 1 .707.707L8.703 11l1.147 1.143a.5.5 0 1 1-.71.707l-1.144-1.143-1.142 1.143a.504.504 0 0 1-.71.002.503.503 0 0 1 0-.71L7.288 11 6.145 9.855a.5.5 0 0 1 .353-.853m8.5 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m-5.5 5c.128 0 .256.049.354.146l1.65 1.649 1.648-1.649a.5.5 0 0 1 .707 0l2 2a.5.5 0 0 1-.707.707l-1.646-1.646-1.65 1.646a.5.5 0 0 1-.706 0L9.5 16.21l-1.646 1.646a.5.5 0 1 1-.709-.707l2-2a.5.5 0 0 1 .353-.146" />
+                    </svg>
+                    <div id="shadow"
+                        class="absolute bottom-2 blur-xl left-1/2 -translate-x-1/2 w-10 h-4 bg-black rounded-[100%] -z-2">
+                    </div>
+                </div>
+                <div id="date" class="text-slate-500 text-[min(2.5vw,2.5vh,1.2rem)] font-normal"></div>
+            </div>
+
+            <div id="headline"
+                class="text-slate-800 text-[min(5vw,5vh,2.8rem)] font-bengali font-medium flex-grow flex items-center">
+            </div>
+
+            <div class="flex flex-col gap-[min(1vw,1vh,8px)]">
+                <div class="flex items-center gap-[min(1.5vw,1.5vh,12px)]">
+                    <img id="sourceFavicon" src="https://www.google.com/s2/favicons?domain={{SOURCE}}&sz=32"
+                        alt="{{SOURCE}} favicon" class="w-[min(3vw,3vh,1.6rem)] h-[min(3vw,3vh,1.6rem)]"
+                        onerror="this.style.display='none'">
+                    <div id="source" class="text-pink-600 text-[min(3vw,3vh,1.6rem)] font-semibold"></div>
+                </div>
+                <div id="moreInfo" class="text-slate-500 text-[min(2.2vw,2.2vh,1.1rem)]">Learn more in the
+                    caption & comments
+                    <img class="ml-2 w-5 h-5 inline" src="https://twemoji.maxcdn.com/v/latest/72x72/1f447-1f3fc.png"
+                        alt="👇🏼">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <img src="./assets/retro_robot.png" alt="Retro Robot" class="absolute -bottom-6 -right-6 w-40 h-auto z-100">
+    <p class="text-slate-500 text-center absolute bottom-0 left-0 right-0 p-2 text-sm font-semibold">
+        jontrokotha.live
+    </p>
+
+</body>
+
+</html>

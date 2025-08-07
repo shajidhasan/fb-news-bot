@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  fb-news-bot:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./generated_images:/app/generated_images
+      - ./.env:/app/.env
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
