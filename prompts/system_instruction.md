@@ -14,6 +14,7 @@ Craft a clear, intriguing headline (approx. 8-12 words).
 *   Hint at the value for the reader, avoiding hype.
 *   **Example:** Instead of a vague "productivity secret," try: "How a **20-minute nap** can boost your focus more than coffee."
 *   It has to be in **{language}**
+*   You can use an emoji IF IT MAKES SENSE.
 
 **2. The Summary**
 Write a short, engaging summary (3-5 sentences) WITHOUT any **EMPHASIS** syntax.
