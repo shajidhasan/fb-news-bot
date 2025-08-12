@@ -167,3 +167,38 @@ class HeadlineImageGenerator:
 
         except Exception as e:
             return ImageGenerationResult(success=False, error=str(e))
+
+
+if __name__ == "__main__":
+    import asyncio
+
+    # Default values for quick local testing (no CLI args needed)
+    default_headline = (
+        "OpenAI releases **GPT-5**, which is good but probably not that great."
+    )
+    default_source = "openai.com"
+    default_template_path = (
+        "./templates/jontrokotha-light.html"  # Use env DEFAULT_TEMPLATE or fallback
+    )
+    default_width = 600
+    default_height = 600
+    default_scale = 3
+
+    generator = HeadlineImageGenerator(template_path=default_template_path)
+
+    async def _run_test() -> None:
+        result = await generator.generate_image(
+            headline=default_headline,
+            date=datetime.now(),
+            source_domain=default_source,
+            render_width=default_width,
+            render_height=default_height,
+            output_scale_factor=default_scale,
+        )
+
+        if result.success:
+            print(f"✅ Image generated at: {result.image_path}")
+        else:
+            print(f"❌ Image generation failed: {result.error}")
+
+    asyncio.run(_run_test())
