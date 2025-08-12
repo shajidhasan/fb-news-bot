@@ -279,7 +279,7 @@ async def publish_article(
             )
         post_result = facebook_poster.post_image(
             image_path=image_result.image_path,
-            caption="More info on the comments 👇🏼",
+            caption="More info in the comments 👇🏼",
         )
         if not post_result.success:
             raise HTTPException(
