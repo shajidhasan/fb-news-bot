@@ -145,7 +145,8 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # Allows all origins
-    allow_credentials=True,  # Allows cookies and authorization headers. Essential for your security dependency.
+    # Allows cookies and authorization headers. Essential for your security dependency.
+    allow_credentials=True,
     allow_methods=["*"],  # Allows all methods (GET, POST, etc.)
     allow_headers=["*"],  # Allows all headers (e.g., Authorization)
 )
@@ -260,7 +261,8 @@ async def publish_article(
         # Generate image
         print(f"🎨 Generating image for: {summary_result.headline}")
         image_result = await image_generator.generate_image(
-            headline=summary_result.headline, source_domain=extract_domain(url_str)
+            headline=summary_result.headline, source_domain=extract_domain(
+                url_str)
         )
         if not image_result.success:
             raise HTTPException(
@@ -277,7 +279,7 @@ async def publish_article(
             )
         post_result = facebook_poster.post_image(
             image_path=image_result.image_path,
-            caption=f"{summary_result.summary}\n\nFull article in the comments.",
+            caption="More info on the comments 👇🏼",
         )
         if not post_result.success:
             raise HTTPException(
@@ -286,14 +288,15 @@ async def publish_article(
             )
 
         # Add comment with URL
-        print("💬 Adding comment with article URL...")
-        comment_text = f"Read the full article here:\n\n{url_str}"
+        print("💬 Adding comment with article summary & URL...")
+        comment_text = f"{summary_result.summary}\n\nRead more here: {url_str}"
         if post_result.post_id is not None:
             comment_result = facebook_poster.add_comment(
                 post_id=post_result.post_id, comment_text=comment_text
             )
             if not comment_result.success:
-                print(f"⚠️ Warning: Failed to add comment: {comment_result.error}")
+                print(
+                    f"⚠️ Warning: Failed to add comment: {comment_result.error}")
         else:
             print("⚠️ Warning: Cannot add comment - post_id is None")
 
